@@ -5,10 +5,10 @@ public class Employe implements Comparable<Employe> {
     private String nomDepartement;
     private int grade;
 
-    // Constructeur par défaut
+    // Constructeur sans paramètre
     public Employe() {}
 
-    // Constructeur paramétré
+    // Constructeur avec paramètres
     public Employe(int id, String nom, String prenom, String nomDepartement, int grade) {
         this.id = id;
         this.nom = nom;
@@ -33,7 +33,16 @@ public class Employe implements Comparable<Employe> {
     public int getGrade() { return grade; }
     public void setGrade(int grade) { this.grade = grade; }
 
-    // toString()
+    // Redéfinition de equals (égalité par id et nom)
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Employe employe = (Employe) obj;
+        return id == employe.id && nom.equalsIgnoreCase(employe.nom);
+    }
+
+    // Redéfinition de toString()
     @Override
     public String toString() {
         return "Employe{" +
@@ -45,7 +54,7 @@ public class Employe implements Comparable<Employe> {
                 '}';
     }
 
-    // Tri naturel (par id)
+    // Tri naturel (Comparable → par id)
     @Override
     public int compareTo(Employe e) {
         return Integer.compare(this.id, e.id);

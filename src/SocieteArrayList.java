@@ -1,11 +1,11 @@
 import java.util.*;
 
-public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
+public class SocieteArrayList implements IGestion<Employe> {
     private List<Employe> employes = new ArrayList<>();
 
     @Override
-    public void ajouterEmploye(Employe e) {
-        employes.add(e);
+    public void ajouterEmploye(Employe t) {
+        employes.add(t);
     }
 
     @Override
@@ -18,19 +18,23 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     }
 
     @Override
-    public boolean rechercherEmploye(Employe e) {
-        return employes.contains(e);
+    public boolean rechercherEmploye(Employe t) {
+        return employes.contains(t); // utilise equals()
     }
 
     @Override
-    public void supprimerEmploye(Employe e) {
-        employes.remove(e);
+    public void supprimerEmploye(Employe t) {
+        employes.remove(t);
     }
 
     @Override
     public void displayEmploye() {
-        for (Employe e : employes) {
-            System.out.println(e);
+        if (employes.isEmpty()) {
+            System.out.println("Aucun employé trouvé.");
+        } else {
+            for (Employe e : employes) {
+                System.out.println(e);
+            }
         }
     }
 
@@ -46,16 +50,5 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
                 .thenComparing(Employe::getGrade)
                 .thenComparing(Employe::getNom);
         Collections.sort(employes, comparator);
-    }
-
-    @Override
-    public List<Employe> rechercherParDepartement(String nomDepartement) {
-        List<Employe> result = new ArrayList<>();
-        for (Employe e : employes) {
-            if (e.getNomDepartement().equalsIgnoreCase(nomDepartement)) {
-                result.add(e);
-            }
-        }
-        return result;
     }
 }
